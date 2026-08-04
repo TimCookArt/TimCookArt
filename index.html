@@ -107,7 +107,7 @@ img#sig{
 	right: 0.5em;
 	z-index: 1;
 	transition: width 0.25s linear;
-	width: calc( 36px * 8 )
+	width: calc( 36px * 7 )
 }
 #bubbles img{ height: 32px; width: 32px }
 /************************** Colouring Books styling ***************************/
@@ -123,12 +123,12 @@ a.link{ text-decoration: none }
 	clip-path: inset( -25% 0% 0% 0% );
 	cursor: pointer;
 	height: 2.5em;
-    hover img{ filter: drop-shadow(0 0 8px #ffffffaa) };
 	top: -2.5em;
 	left: calc( 50vw - ( var( --x ) / 2 ) );
 	width: var(--x);
 	z-index: 2
 }
+#minicovers:hover img{ filter: drop-shadow(0 0 8px #ffffffaa) }
 .BookBlurb{
 	color: White;
 	display: block;
@@ -380,7 +380,7 @@ p.Section{ color: #0040FF; margin: 0; padding-left: 0.5em }
 		margin-bottom: 0.2em;
 		margin-top: 0.2em
 	}
-	#bubbles{ width: calc( 52px * 8 ) }
+	#bubbles{ width: calc( 52px * 7 ) }
 	#bubbles img{ height: 48px; width: 48px }
 }
 @media screen and ( min-width: 1778px ){
@@ -393,7 +393,7 @@ p.Section{ color: #0040FF; margin: 0; padding-left: 0.5em }
 	}
 }
 @media screen and ( min-width: 2560px ){
-	#bubbles{ width: calc( 68px * 8 ) }
+	#bubbles{ width: calc( 68px * 7 ) }
 	#bubbles img{ height: 64px; width: 64px }
 }
 @media screen and ( max-width: 990px ){
@@ -428,7 +428,7 @@ p.Section{ color: #0040FF; margin: 0; padding-left: 0.5em }
 
 	<div id="MainMenu">
 		<ul id="menu">
-		<li><button id="menuButton1" class="button" alt="Commissions"></button></li>
+		<li><button type="button" id="menuButton1" class="button" alt="Commissions" aria-label="Commissions"></button></li>
 		<div id="menuContent1" class="ThumbNav"><p class="Section">Commissioned Works</p><div class="ThumbGrid" id="group1">
 			<img src="images/2456612.png" onclick="showImg(this);" loading="lazy" style="object-position:    0px  -15px" alt="Commissioned Works|Trinity Advent RPG logo">
 			<img src="images/2457144.png" onclick="showImg(this);" loading="lazy" style="object-position:    0px    0px" alt="Commissioned Works|Saorsa RPG logo">
@@ -446,7 +446,7 @@ p.Section{ color: #0040FF; margin: 0; padding-left: 0.5em }
 			<img src="images/2459839.jpg" onclick="showImg(this);" loading="lazy" style="object-position:  -20px    0px" alt="Commissioned Works|Basket Bunny">
 			<img src="images/2460651.png" onclick="showImg(this);" loading="lazy" style="object-position:  -20px    0px" alt="Commissioned Works|Zodiac Fleet">
 		</div></div>
-		<li><button id="menuButton2" class="button" alt="Drawings"></button></li>
+		<li><button type="button" id="menuButton2" class="button" alt="Drawings" aria-label="Drawings"></button></li>
 		<div id="menuContent2" class="ThumbNav"><p class="Section">Drawings</p><div class="ThumbGrid" id="group2">
 			<img src="images/2451852.jpg" onclick="showImg(this);" loading="lazy" style="object-position:    0px  -20px" alt="Drawings|the Lady of Shalott">
 			<img src="images/2453364.jpg" onclick="showImg(this);" loading="lazy" style="object-position:    0px   -8px" alt="Drawings|Mermaid and dolphin">
@@ -483,14 +483,14 @@ p.Section{ color: #0040FF; margin: 0; padding-left: 0.5em }
 			<img src="images/2460182.jpg" onclick="showImg(this);" loading="lazy" style="object-position:    0px    0px" alt="Drawings|Dolphin Dance">
 			<img src="images/2460491.jpg" onclick="showImg(this);" loading="lazy" style="object-position:    0px    0px" alt="Drawings|Confluence (WLOP fanart)">
 		</div></div>
-		<li><button id="menuButton3" class="button" alt="Maps"></button></li>
+		<li><button type="button" id="menuButton3" class="button" alt="Maps" aria-label="Maps"></button></li>
 		<div id="menuContent3" class="ThumbNav"><p class="Section">Maps</p><div class="ThumbGrid" id="group3">
 			<img src="images/2454564.jpg" onclick="showImg(this);" loading="lazy" alt="Maps|Map 1">
 			<img src="images/2456049.jpg" onclick="showImg(this);" loading="lazy" alt="Maps|Legia Jerva">
 			<img src="images/2456430.jpg" onclick="showImg(this);" loading="lazy" alt="Maps|Skyrim">
 			<img src="images/2459032.jpg" onclick="showImg(this);" loading="lazy" alt="Maps|Tamriel">
 		</div></div>
-		<li><button id="menuButton4" class="button" alt="Fashion Design"></button></li>
+		<li><button type="button" id="menuButton4" class="button" alt="Fashion Design" aria-label="Fashion Design"></button></li>
 		<div id="menuContent4" class="ThumbNav"><p class="Section">Fashion Design</p><div class="ThumbGrid" id="group4">
 			<img src="images/2460553.jpg" onclick="showImg(this);" loading="lazy" style="object-position:    0px    0px" alt="Fashion Design|Ball gown 1">
 			<img src="images/2459931.png" onclick="showImg(this);" loading="lazy" style="object-position:    0px    0px" alt="Fashion Design|Fashion design 2">
@@ -511,7 +511,7 @@ p.Section{ color: #0040FF; margin: 0; padding-left: 0.5em }
 			<img src="images/2460138.png" onclick="showImg(this);" loading="lazy" style="object-position:    0px    0px" alt="Fashion Design|Fashion design 16">
 			<img src="images/2460215.png" onclick="showImg(this);" loading="lazy" style="object-position:    0px    0px" alt="Fashion Design|Fashion design 17">
 		</div></div>
-		<li><button id="menuButton5" class="button" alt="Photography"></button></li>
+		<li><button type="button" id="menuButton5" class="button" alt="Photography" aria-labal="Photography"></button></li>
 		<div id="menuContent5" class="ThumbNav"><p class="Section">Photography</p><div class="ThumbGrid" id="group5">
 			<img src="images/2452040b.jpg" onclick="showImg(this);" loading="lazy" alt="Photography|Batavia, IL">
 			<img src="images/2452140.jpg"  onclick="showImg(this);" loading="lazy" alt="Photography|Sunset">
@@ -520,7 +520,7 @@ p.Section{ color: #0040FF; margin: 0; padding-left: 0.5em }
 			<img src="images/2452979.jpg"  onclick="showImg(this);" loading="lazy" alt="Photography|Snow">
 			<img src="images/2452982.jpg"  onclick="showImg(this);" loading="lazy" alt="Photography|Red Moon">
 		</div></div>
-		<li><button id="menuButton6" class="button" alt="3D CGI"></button></li>
+		<li><button type="button" id="menuButton6" class="button" alt="3D CGI" aria-label="3D CGI"></button></li>
 		<div id="menuContent6" class="ThumbNav"><p class="Section">3D</p><div class="ThumbGrid">
 			<img src="images/2452923.jpg" onclick="showImg(this);" loading="lazy" style="object-position:  -10px    0px" alt="3D|Winter Dryad">
 			<img src="images/2453047.jpg" onclick="showImg(this);" loading="lazy" style="object-position:    0px    0px" alt="3D|Sunset Dragon">
@@ -570,19 +570,17 @@ p.Section{ color: #0040FF; margin: 0; padding-left: 0.5em }
 		Individual prints available from <a href="https://www.zazzle.com/store/z993126" alt="Zazzle" target="_blank" rel="external nofollow noopener noreferrer">Zazzle</a>.
 		</p>
 		<p id="AboutC">
-		Items for sale at <a href="https://www.zazzle.com/store/z993126" alt="Zazzle" target="_blank" rel="external nofollow noopener noreferrer">Zazzle</a> and
-		<a href="https://www.etsy.com/shop/TimCookArt" alt="Etsy" target="_blank" rel="external nofollow noopener noreferrer">Etsy</a>.
+		Items for sale at <a href="https://www.zazzle.com/store/z993126" alt="Zazzle" target="_blank" rel="external nofollow noopener noreferrer">Zazzle</a>.
 		</p>
 	</div>
 	<div id="bubbles">
-		<a href="https://empyrean.deviantart.com"      target="_blank" rel="external nofollow noopener noreferrer" alt="deviantArt"><img src="images/ico-da.png"></a>
-		<a href="https://www.pinterest.com/z993126"    target="_blank" rel="external nofollow noopener noreferrer" alt="Pinterest"><img src="images/ico-pin.png"></a>
-		<a href="https://discord.gg/JRaGPygjFM"        target="_blank" rel="external nofollow noopener noreferrer" alt="Discord"><img src="images/ico-discord.png"></a>
-		<a href="https://www.facebook.com/TimCookArt"  target="_blank" rel="external nofollow noopener noreferrer" alt="Facebook"><img src="images/ico-face.png"></a>
-		<a href="https://www.twitter.com/TCookTwit"    target="_blank" rel="external nofollow noopener noreferrer" alt="Twitter"><img src="images/ico-twit.png"></a>
-		<a href="mailto:TimCookArtLLC@gmail.com"       target="_blank" rel="external nofollow noopener noreferrer" alt="e-mail"><img src="images/ico-email.png"></a>
-		<a href="https://www.etsy.com/shop/TimCookArt" target="_blank" rel="external nofollow noopener noreferrer" alt="Etsy"><img src="images/ico-etsy.png"></a>
-		<a href="https://www.zazzle.com/store/z993126" target="_blank" rel="external nofollow noopener noreferrer" alt="Zazzle"><img src="images/ico-zazzle.png"></a>
+		<a href="https://empyrean.deviantart.com"      target="_blank" rel="external nofollow noopener noreferrer" aria-label="deviantArt"><img src="images/ico-da.png" alt=""></a>
+		<a href="https://www.pinterest.com/z993126"    target="_blank" rel="external nofollow noopener noreferrer" aria-label="Pinterest"> <img src="images/ico-pin.png" alt=""></a>
+		<a href="https://discord.gg/JRaGPygjFM"        target="_blank" rel="external nofollow noopener noreferrer" aria-label="Discord">   <img src="images/ico-discord.png" alt=""></a>
+		<a href="https://www.facebook.com/TimCookArt"  target="_blank" rel="external nofollow noopener noreferrer" aria-label="Facebook">  <img src="images/ico-face.png" alt=""></a>
+		<a href="https://www.twitter.com/TCookTwit"    target="_blank" rel="external nofollow noopener noreferrer" aria-label="Twitter">   <img src="images/ico-twit.png" alt=""></a>
+		<a href="mailto:TimCookArtLLC@gmail.com"       target="_blank" rel="external nofollow noopener noreferrer" aria-label="e-mail">    <img src="images/ico-email.png" alt=""></a>
+		<a href="https://www.zazzle.com/store/z993126" target="_blank" rel="external nofollow noopener noreferrer" aria-label="Zazzle">    <img src="images/ico-zazzle.png" alt=""></a>
 	</div>
 
 	<div id="ColouringBooks">
@@ -648,6 +646,7 @@ function showImg( imgs ){
 	document.getElementById( "myModal" ).style.display = "block";
 }
 function hideImg(){ document.getElementById( "myModal" ).style.display = "none"; }
+var buttons = document.getElementsByClassName( "button" );
 var menus = document.getElementsByClassName( "ThumbNav" ), menu;
 function plusSlide( n ){
 	var images;
@@ -676,12 +675,14 @@ document.addEventListener( "click", function( event ){
 			var menu2 = menu;
 			menu2.style.opacity = "0";
 			menu2.style.transition = "opacity 1s";
+			buttons[i].setAttribute( "aria-expanded", "false" );
 			setTimeout( function(){ menu2.style.display = "none"; }, 1000 );
 		}else{
 			if( document.getElementsByClassName( "button" )[i].contains( event.target ) ){
 				menu.style.display = "block";
 				menu.style.opacity = "1";
 				menu.style.animation = "slider 0.6s";
+				buttons[i].setAttribute( "aria-expanded", "true" );
 			}
 		}
 	}
