@@ -6,26 +6,21 @@
 		<meta name="p:domain_verify" content="4d0fcd7899ddce784e39d601c9941e1d"/>
 		<title>Tim Cook Art | Evocative, Romantic Imagery</title>
 		<meta name="description" content="Tim Cook Art showcases art by Tim Cook and provides access to resources where coloring books and individual pieces can be bought.">
+		<meta property="og:title" content="Tim Cook Art" />
+		<meta property="og:description" content="Tim Cook Art showcases art by Tim Cook and provides access to resources where coloring books and individual pieces can be bought." />
+		<meta property="og:image" content="https://www.timcookart.com/images/2456107.png" />
+		<meta property="og:image:alt" content="A ballerina trading a pointe shoe for a conch shell with a mermaid." />
 		<link href="https://fonts.googleapis.com/css?family=Oswald" rel="stylesheet">
 		<link href="https://fonts.googleapis.com/css?family=EB Garamond" rel="stylesheet">
 		<link href="https://fonts.googleapis.com/css?family=Aguafina Script" rel="stylesheet">
 		<link href="images/favicon.png" rel="icon" type="image/png">
 		<script>
 function $( id ){ return document.getElementById( id ); }
-function init(){
-	function updateSizes(){
-		$( "x" ).innerHTML = window.innerWidth;
-		$( "y" ).innerHTML = window.innerHeight;
-	}
-	updateSizes();
-	window.addEventListener( 'resize', updateSizes );
-}
 		</script>
 		<style type="text/css">
 *{ box-sizing: border-box }
-/******************************** Splash styling ******************************/
+/******************************** SPLASH STYLING ******************************/
 #background{
-	--h: calc( 30vw + 30vh );
 	--w: calc( 25em + 20vw );
 	background-image: url( "images/2456107.png" );
 	background-position: center calc( 2em + 4vh );
@@ -78,7 +73,7 @@ img#sig{
 #background, #products, #title, .subtitle, img#sig{ left: calc( 50vw - var( --w ) / 2 ); width: var( --w ) }
 #products, .subtitle{ font-family: 'Aguafina Script'; font-weight: normal }
 #background, #products, #title, .subtitle, img#sig{ position: fixed }
-/****************************** Footnote styling ******************************/
+/****************************** FOOTNOTE STYLING ******************************/
 #about{
 	bottom: 0.5em;
 	color: Black;
@@ -100,7 +95,7 @@ img#sig{
 }
 #about, #notice{ position: fixed }
 #about p, #notice p{ margin: 0px; padding: 0px }
-/**************************** Bubble menu styling *****************************/
+/**************************** BUBBLE MENU STYLING *****************************/
 #bubbles{
 	bottom: 0.5em;
 	position: fixed;
@@ -110,8 +105,7 @@ img#sig{
 	width: calc( 36px * 7 )
 }
 #bubbles img{ height: 32px; width: 32px }
-/************************** Colouring Books styling ***************************/
-a.link{ text-decoration: none }
+/************************** COLOURING BOOKS STYLING ***************************/
 #ColouringBooks{
 	height: calc( 100vh - 3em );
 	max-height: calc( 100vh - 3em );
@@ -164,7 +158,7 @@ a.link{ text-decoration: none }
 #Book3{ background: #003000C0 }
 .BookBlurb, .cover{ position: relative }
 #ColouringBooks, .outBlurb, #minicovers{ position: absolute }
-/****************************** Main Menu styling *****************************/
+/****************************** MAIN MENU STYLING *****************************/
 #MainMenu{
 	color: LightBlue;
 	background-color: #202040C0;
@@ -174,7 +168,6 @@ a.link{ text-decoration: none }
 	width: 100%;
 	z-index: 1
 }
-#MainMenu a{ text-decoration: none }
 #MainMenu .button{
 	appearance: none;
 	-webkit-appearance: none;
@@ -192,7 +185,7 @@ a.link{ text-decoration: none }
 #MainMenu .button[aria-expanded="true"]{
     background: #FFFFFF20;
     border-color: #FFFFFF60;
-    box-shadow: 0 0 8px #0080FF80;
+    box-shadow: 0 0 8px #0080FF80
 }
 #MainMenu ul{
 	display: flex;
@@ -206,7 +199,7 @@ a.link{ text-decoration: none }
 }
 ul#menu li{ cursor: default }
 ul#menu li:hover{ color: #FFFFFF; text-shadow: 0 0 10px #0080FF }
-/************************** Thumbnails Menu styling ***************************/
+/************************** THUMBNAILS MENU STYLING ***************************/
 .ThumbGrid{
 	display: grid;
 	grid-gap: 1em;
@@ -225,6 +218,8 @@ ul#menu li:hover{ color: #FFFFFF; text-shadow: 0 0 10px #0080FF }
 	width: var( --x )
 }
 .ThumbGrid img:hover{ box-shadow: 0 0 15px #2060FF }
+.ThumbGrid img:focus-visible{ outline: 2px solid #0080FF; outline-offset: 2px }
+.ThumbGrid img.nsfw{ filter: blur( 12px ); transition: filter 0.3s }
 .ThumbNav{
 	background-color: #C0D4FFC8;
 	box-shadow: 0 0 8px #0040FF80;
@@ -241,19 +236,35 @@ ul#menu li:hover{ color: #FFFFFF; text-shadow: 0 0 10px #0080FF }
 p.Section{ color: #0040FF; margin: 0; padding-left: 0.5em }
 @keyframes slider{ from { top: -500px } to { top: 2.5em } }
 @keyframes spinner{ from{ transform: rotate( 360deg ) } to{ transform: rotate( 0deg ) } }
-/************************* Image presentation styling *************************/
+/************************* MEDIA PRESENTATION STYLING *************************/
+#backdrop, #caption, #close, #prev, #next, #section{ position: absolute }
+#backdrop{ backdrop-filter: blur( 5px ); inset: 0; background: #2060FFC0 }
 #caption{
 	display: block;
 	color: White;
 	font-size: 20px;
 	font-weight: bolder;
+	left: 52px;
+	right: 52px;
 	margin: auto;
 	text-align: center;
 	text-shadow: 0 0 6px Black, 0 0 12px DarkBlue;
 	top: 22px;
-	width: 100%
+	width: auto;
+	z-index: 7
 }
-#next{ right: 0; border-radius: 3px 0 0 3px }
+#myModal{
+	display: none;
+	overflow: hidden;
+	padding-top: 45px;
+	position: fixed;
+	inset: 0;
+	z-index: 6
+}
+#backdrop            { z-index: 0 }
+#imgX, #mvX          { z-index: 1 }
+#caption, #section   { z-index: 2 }
+#close, #prev, #next { z-index: 3 }
 #section{
 	display: block;
 	color: LightBlue;
@@ -266,50 +277,45 @@ p.Section{ color: #0040FF; margin: 0; padding-left: 0.5em }
 	top: 5px;
 	width: 100%
 }
-.close{ cursor: pointer; height: 100%; top: 0px; width: 100% }
-.modal{
-	background-color: #2060FFC0;
-	display: none;
-	height: 100%;
-	left: 0;
-	overflow: hidden;
-	padding-top: 45px;
-	top: 0;
-	width: 100%;
-	z-index: 1
-}
 .modal-content{
 	display: block;
 	margin: auto;
 	max-height: 90%;
 	max-width: 90%;
-	min-height: 90%;
-	min-width: 90%;
+	min-height: 75%;
+	min-width: 75%;
+	position: relative;
 	object-fit: contain
 }
-#prev, #next{
+#close{ top: 3px; right: 3px }
+#prev{ left: 0 }
+#next{ right: 0 }
+#prev, #next{ appearance: none; font: inherit; margin-top: -50px; top: 50% }
+#close, #prev, #next{
+	background: transparent;
+	border: 0;
 	cursor: pointer;
-	top: 50%;
-	width: auto;
 	padding: 16px;
-	margin-top: -50px;
 	color: White;
-	font-weight: bold;
+	font-weight: bolder;
 	font-size: 20px;
+	width: 44px;
+	height: 44px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 	transition: 0.6s ease;
 	border-radius: 0 3px 3px 0;
 	user-select: none;
 	-webkit-user-select: none
 }
-#caption, #prev, #next, #section{ position: absolute }
-#prev:hover, #next:hover{ background-color: #000000C8 }
-.close, .modal{ position: fixed }
-/***************************** Dark Mode styling ******************************/
+#close:hover, #prev:hover, #next:hover{ background-color: #000000C8 }
+/***************************** DARK MODE STYLING ******************************/
 @media ( prefers-color-scheme: dark ){
 	body{ background: Black }
 	img#sig{ filter: invert( 100% ) }
 	ul#menu{ color: DarkGrey }
-	ul#menu li:hover{ color: White; text-shadow: 0 0 10px #Cyan }
+	ul#menu li:hover{ color: White; text-shadow: 0 0 10px Cyan }
 	#byline1{
 		--s: #808080C0;
 		color: Black;
@@ -348,7 +354,7 @@ p.Section{ color: #0040FF; margin: 0; padding-left: 0.5em }
 		text-shadow: 0 0 8px var( --s ), 0 0 4px var( --s ), 0 0 2px var( --s )
 	}
 }
-/******************************* Dynamic styling ******************************/
+/******************************* DYNAMIC STYLING ******************************/
 @media screen and ( min-width: 580px ){
 	#menuButton1::after{ content: "Commissions" }
 	#menuButton2::after{ content: "Drawings" }
@@ -386,10 +392,6 @@ p.Section{ color: #0040FF; margin: 0; padding-left: 0.5em }
 @media screen and ( min-width: 1778px ){
 	.outBlurb{
 		--x: 1600px;
-		height: 99%;
-		left: calc( 50vw - ( var(--x) / 2 ) );
-		position: absolute;
-		width: var( --x )
 	}
 }
 @media screen and ( min-width: 2560px ){
@@ -421,15 +423,14 @@ p.Section{ color: #0040FF; margin: 0; padding-left: 0.5em }
 	#bubbles img{ height: 16px; width: 16px }
 }
 		</style>
+		<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
 	</head>
 	<body style="margin: 0">
 
-	<script type="text/javascript">init();</script>
-
 	<div id="MainMenu">
 		<ul id="menu">
-		<li><button type="button" id="menuButton1" class="button" alt="Commissions" aria-label="Commissions"></button></li>
-		<div id="menuContent1" class="ThumbNav"><p class="Section">Commissioned Works</p><div class="ThumbGrid" id="group1">
+		<li><button type="button" id="menuButton1" class="button" aria-label="Commissions"></button></li>
+		<div id="menuContent1" class="ThumbNav"><p class="Section">Commissioned Works</p><div class="ThumbGrid">
 			<img src="images/2456612.png" onclick="showImg(this);" loading="lazy" style="object-position:    0px  -15px" alt="Commissioned Works|Trinity Advent RPG logo">
 			<img src="images/2457144.png" onclick="showImg(this);" loading="lazy" style="object-position:    0px    0px" alt="Commissioned Works|Saorsa RPG logo">
 			<img src="images/2457229.jpg" onclick="showImg(this);" loading="lazy" style="object-position:   -5px    0px" alt="Commissioned Works|Distances">
@@ -446,8 +447,8 @@ p.Section{ color: #0040FF; margin: 0; padding-left: 0.5em }
 			<img src="images/2459839.jpg" onclick="showImg(this);" loading="lazy" style="object-position:  -20px    0px" alt="Commissioned Works|Basket Bunny">
 			<img src="images/2460651.png" onclick="showImg(this);" loading="lazy" style="object-position:  -20px    0px" alt="Commissioned Works|Zodiac Fleet">
 		</div></div>
-		<li><button type="button" id="menuButton2" class="button" alt="Drawings" aria-label="Drawings"></button></li>
-		<div id="menuContent2" class="ThumbNav"><p class="Section">Drawings</p><div class="ThumbGrid" id="group2">
+		<li><button type="button" id="menuButton2" class="button" aria-label="Drawings"></button></li>
+		<div id="menuContent2" class="ThumbNav"><p class="Section">Drawings</p><div class="ThumbGrid">
 			<img src="images/2451852.jpg" onclick="showImg(this);" loading="lazy" style="object-position:    0px  -20px" alt="Drawings|the Lady of Shalott">
 			<img src="images/2453364.jpg" onclick="showImg(this);" loading="lazy" style="object-position:    0px   -8px" alt="Drawings|Mermaid and dolphin">
 			<img src="images/2454926.jpg" onclick="showImg(this);" loading="lazy" style="object-position:    0px   -8px" alt="Drawings|Ballerina studies">
@@ -483,15 +484,15 @@ p.Section{ color: #0040FF; margin: 0; padding-left: 0.5em }
 			<img src="images/2460182.jpg" onclick="showImg(this);" loading="lazy" style="object-position:    0px    0px" alt="Drawings|Dolphin Dance">
 			<img src="images/2460491.jpg" onclick="showImg(this);" loading="lazy" style="object-position:    0px    0px" alt="Drawings|Confluence (WLOP fanart)">
 		</div></div>
-		<li><button type="button" id="menuButton3" class="button" alt="Maps" aria-label="Maps"></button></li>
-		<div id="menuContent3" class="ThumbNav"><p class="Section">Maps</p><div class="ThumbGrid" id="group3">
+		<li><button type="button" id="menuButton3" class="button" aria-label="Maps"></button></li>
+		<div id="menuContent3" class="ThumbNav"><p class="Section">Maps</p><div class="ThumbGrid">
 			<img src="images/2454564.jpg" onclick="showImg(this);" loading="lazy" alt="Maps|Map 1">
 			<img src="images/2456049.jpg" onclick="showImg(this);" loading="lazy" alt="Maps|Legia Jerva">
 			<img src="images/2456430.jpg" onclick="showImg(this);" loading="lazy" alt="Maps|Skyrim">
 			<img src="images/2459032.jpg" onclick="showImg(this);" loading="lazy" alt="Maps|Tamriel">
 		</div></div>
-		<li><button type="button" id="menuButton4" class="button" alt="Fashion Design" aria-label="Fashion Design"></button></li>
-		<div id="menuContent4" class="ThumbNav"><p class="Section">Fashion Design</p><div class="ThumbGrid" id="group4">
+		<li><button type="button" id="menuButton4" class="button" aria-label="Fashion Design"></button></li>
+		<div id="menuContent4" class="ThumbNav"><p class="Section">Fashion Design</p><div class="ThumbGrid">
 			<img src="images/2460553.jpg" onclick="showImg(this);" loading="lazy" style="object-position:    0px    0px" alt="Fashion Design|Ball gown 1">
 			<img src="images/2459931.png" onclick="showImg(this);" loading="lazy" style="object-position:    0px    0px" alt="Fashion Design|Fashion design 2">
 			<img src="images/2459925.png" onclick="showImg(this);" loading="lazy" style="object-position:    0px    0px" alt="Fashion Design|Fashion design 3">
@@ -511,8 +512,8 @@ p.Section{ color: #0040FF; margin: 0; padding-left: 0.5em }
 			<img src="images/2460138.png" onclick="showImg(this);" loading="lazy" style="object-position:    0px    0px" alt="Fashion Design|Fashion design 16">
 			<img src="images/2460215.png" onclick="showImg(this);" loading="lazy" style="object-position:    0px    0px" alt="Fashion Design|Fashion design 17">
 		</div></div>
-		<li><button type="button" id="menuButton5" class="button" alt="Photography" aria-labal="Photography"></button></li>
-		<div id="menuContent5" class="ThumbNav"><p class="Section">Photography</p><div class="ThumbGrid" id="group5">
+		<li><button type="button" id="menuButton5" class="button" aria-label="Photography"></button></li>
+		<div id="menuContent5" class="ThumbNav"><p class="Section">Photography</p><div class="ThumbGrid">
 			<img src="images/2452040b.jpg" onclick="showImg(this);" loading="lazy" alt="Photography|Batavia, IL">
 			<img src="images/2452140.jpg"  onclick="showImg(this);" loading="lazy" alt="Photography|Sunset">
 			<img src="images/2452633.jpg"  onclick="showImg(this);" loading="lazy" alt="Photography|Sunrise">
@@ -520,7 +521,7 @@ p.Section{ color: #0040FF; margin: 0; padding-left: 0.5em }
 			<img src="images/2452979.jpg"  onclick="showImg(this);" loading="lazy" alt="Photography|Snow">
 			<img src="images/2452982.jpg"  onclick="showImg(this);" loading="lazy" alt="Photography|Red Moon">
 		</div></div>
-		<li><button type="button" id="menuButton6" class="button" alt="3D CGI" aria-label="3D CGI"></button></li>
+		<li><button type="button" id="menuButton6" class="button" aria-label="3D CGI"></button></li>
 		<div id="menuContent6" class="ThumbNav"><p class="Section">3D</p><div class="ThumbGrid">
 			<img src="images/2452923.jpg" onclick="showImg(this);" loading="lazy" style="object-position:  -10px    0px" alt="3D|Winter Dryad">
 			<img src="images/2453047.jpg" onclick="showImg(this);" loading="lazy" style="object-position:    0px    0px" alt="3D|Sunset Dragon">
@@ -529,20 +530,21 @@ p.Section{ color: #0040FF; margin: 0; padding-left: 0.5em }
 			<img src="images/2459057.png" onclick="showImg(this);" loading="lazy" style="object-position:    0px -110px" alt="3D|Jottuz, the Maw Blade">
 			<img src="images/2459697.jpg" onclick="showImg(this);" loading="lazy" style="object-position:    0px    0px" alt="3D|Graavunven, the Autumn Wind">
 			<img src="images/2460680.jpg" onclick="showImg(this);" loading="lazy" style="object-position:    0px    0px" alt="3D|Saud Kruger Skylark">
+			<img src="images/virgo.png"   onclick="showImg(this);" loading="lazy" style="object-position:    0px    0px" alt="3D|Virgo Medical Ship" data-model="models/virgo.glb">
 		</div></div>
 		</ul>
 	</div>
 
-	<div id="myModal" class="modal">
-		<span class="close" onclick="hideImg()"></span>
-		<img class="modal-content" id="imgX">
+	<div id="myModal" role="dialog" aria-modal="true" tabindex="-1">
+		<div id="backdrop" onclick="hideImg()"></div>
+		<img class="modal-content" id="imgX" alt="">
+		<model-viewer id="mvX" camera-controls touch-action="pan-y" style="display: none; width: 90%; height: 80vh; z-index: 7"></model-viewer>
+		<button id="close" aria-label="Close"          onclick="hideImg()">✕</button>
+		<button id="prev"  aria-label="Previous image" onclick="plusSlide(-1)">←</button>
+		<button id="next"  aria-label="Next image"     onclick="plusSlide(1)">→</button>
 		<div id="caption"></div>
 		<div id="section"></div>
-		<a id="prev" aria-label="Previous image" onclick="plusSlide(-1)">←</a>
-		<a id="next" aria-label="Next image"     onclick="plusSlide(1)">→</a>
 	</div>
-
-	<div style="display: none; position: fixed; top: 3em"><span id="x">?</span> x <span id="y">?</span></div>
 
 	<div id="stars"></div>
 	<div id="mask"></div>
@@ -551,7 +553,7 @@ p.Section{ color: #0040FF; margin: 0; padding-left: 0.5em }
 		<div id="title"><img src="images/TimCookArt.png" id="logo">Tim&thinsp;Cook Art</div>
 		<div>
 			<div class="subtitle" id="byline1">Evocative, Romantic Imagery</div>
-			<div class="subtitle" id="byline2">Evocative, Romantic Imagery</div>
+			<div class="subtitle" id="byline2" aria-hidden="true">Evocative, Romantic Imagery</div>
 		</div>
 		<div><img src="images/signature.png" id="sig" alt="[signature] Tim Cook" title="Tim Cook signature"></div>
 		<div id="products">Fine Art&ensp;/&ensp;Coloring Books&ensp;/&ensp;Drawings&ensp;/&ensp;Graphic Design</div>
@@ -562,15 +564,13 @@ p.Section{ color: #0040FF; margin: 0; padding-left: 0.5em }
 	</div>
 	</div>
 
-	<script>init();</script>
-
 	<div id="about">
-		<p id="AboutA">Creating Coloring Books, Fine Art, and Graphic Design</p>
+		<p id="AboutA">Creating Mermaids, Fashion Designs, 3D works, Logos, Maps, and More</p>
 		<p id="AboutB">
-		Individual prints available from <a href="https://www.zazzle.com/store/z993126" alt="Zazzle" target="_blank" rel="external nofollow noopener noreferrer">Zazzle</a>.
+		Individual prints available from <a href="https://www.zazzle.com/store/z993126" aria-label="Zazzle" target="_blank" rel="external nofollow noopener noreferrer">Zazzle</a>.
 		</p>
 		<p id="AboutC">
-		Items for sale at <a href="https://www.zazzle.com/store/z993126" alt="Zazzle" target="_blank" rel="external nofollow noopener noreferrer">Zazzle</a>.
+		Items for sale at <a href="https://www.zazzle.com/store/z993126" aria-label="Zazzle" target="_blank" rel="external nofollow noopener noreferrer">Zazzle</a>.
 		</p>
 	</div>
 	<div id="bubbles">
@@ -599,7 +599,7 @@ p.Section{ color: #0040FF; margin: 0; padding-left: 0.5em }
 			</p>
 			<p class="inBlurb">Buy from
 			<a href="https://www.amazon.com/Mermaids-coloring-book-Timothy-Cook/dp/1533468958/"
-				alt="Mermaids:  a coloring book by Timothy R Cook"
+				aria-label="Mermaids:  a coloring book by Timothy R Cook"
 				target="_blank" rel="external nofollow noopener noreferrer"
 				style="text-shadow: 0 0 8px DarkGrey, 0 0 4px DarkGrey, 0 0 2px DarkGrey"
 			>Amazon</a>.
@@ -614,7 +614,7 @@ p.Section{ color: #0040FF; margin: 0; padding-left: 0.5em }
 			</p>
 			<p class="inBlurb">Buy from
 			<a href="https://www.amazon.com/Merfolk-coloring-book-Timothy-Cook/dp/1547101261/"
-				alt="Merfolk:  a coloring book by Timothy R Cook"
+				aria-label="Merfolk:  a coloring book by Timothy R Cook"
 				target="_blank" rel="external nofollow noopener noreferrer"
 				style="text-shadow: 0 0 8px DarkGrey, 0 0 4px DarkGrey, 0 0 2px DarkGrey"
 			>Amazon</a>.
@@ -629,7 +629,7 @@ p.Section{ color: #0040FF; margin: 0; padding-left: 0.5em }
 			</p>
 			<p class="inBlurb">Buy from
 			<a href="https://www.amazon.com/Fantasy-Fashion-coloring-Timothy-Cook/dp/1987736885/"
-				alt="Fantasy & Fashion:  a coloring book by Timothy R Cook"
+				aria-label="Fantasy & Fashion:  a coloring book by Timothy R Cook"
 				target="_blank" rel="external nofollow noopener noreferrer"
 				style="text-shadow: 0 0 8px DarkGrey, 0 0 4px DarkGrey, 0 0 2px DarkGrey"
 			>Amazon</a>.
@@ -639,53 +639,98 @@ p.Section{ color: #0040FF; margin: 0; padding-left: 0.5em }
 	</body>
 
 	<script>
-function showImg( imgs ){
-	document.getElementById( "imgX" ).src = imgs.src;
-	document.getElementById( "section" ).innerHTML = imgs.alt.split( "|" )[0];
-	document.getElementById( "caption" ).innerHTML = imgs.alt.split( "|" )[1];
-	document.getElementById( "myModal" ).style.display = "block";
+const modal = document.getElementById( "myModal" );
+let curGroup = -1, curItem = -1, lastFocus = null;
+// make every thumbnail focusable — no need to hand-edit ~80 <img> tags
+document.querySelectorAll( ".ThumbGrid img" ).forEach( img => {
+	img.tabIndex = 0;
+	img.setAttribute( "role", "button" );
+});
+function navMenus(){ return [...document.getElementsByClassName( "ThumbNav" )]; }
+function viewables( g ){ return [...navMenus()[g].querySelectorAll( ".ThumbGrid img" )]; }
+function colsPerRow( imgs ){
+	if( imgs.length < 2 ){ return 1; }
+	let c = 0;
+	for( const im of imgs ){ if( im.offsetTop !== imgs[0].offsetTop ){ break; } c++; }
+	return Math.max( c, 1 );
 }
-function hideImg(){ document.getElementById( "myModal" ).style.display = "none"; }
-var buttons = document.getElementsByClassName( "button" );
-var menus = document.getElementsByClassName( "ThumbNav" ), menu;
+function showImg( img ){
+	curGroup = navMenus().indexOf( img.closest( ".ThumbNav" ) );
+	openItem( img );
+}
+function openItem( img ){
+	const items = viewables( curGroup );
+	curItem = items.indexOf( img );
+	lastFocus = img;
+	const imgEl = $( "imgX" ), mv = $( "mvX" );
+	const parts = ( img.alt || "" ).split( "|" );
+	$( "section" ).textContent = parts[0] || "";
+	$( "caption" ).textContent = parts[1] || "";
+	if( img.dataset.model ){                   // 3D: thumbnail carries data-model="foo.glb"
+		imgEl.style.display = "none";
+		mv.style.display = "block";
+		mv.src = img.dataset.model;
+	}else{
+		mv.style.display = "none";
+		imgEl.style.display = "block";
+		imgEl.src = img.src;
+		imgEl.alt = img.alt || "";
+	}
+	modal.style.display = "flex";
+	modal.focus();                             // moves focus into the dialog
+}
+function hideImg(){
+	modal.style.display = "none";
+	$( "mvX" ).src = "";                       // stops the 3D render loop
+	if( lastFocus ){ lastFocus.focus(); }      // return focus to the thumbnail
+}
 function plusSlide( n ){
-	var images;
-	const imgPos = [ -1, -1, -1 ];
-	for( var i = 0; i < menus.length; i++ ){
-		images = menus[i].children[1].getElementsByTagName( "img");
-		for( var j = 0; j < images.length; j++ ){
-			if(
-				menus[i].children[0].innerHTML == document.getElementById( "section" ).innerHTML &&
-				images[j].alt.split( "|" )[1] == document.getElementById( "caption" ).innerHTML
-			){
-				imgPos[1] = j + 1;
-				imgPos[0] = imgPos[1] - 1 < 1 ? images.length : imgPos[1] - 1;
-				imgPos[2] = imgPos[1] + 1 > images.length ? 1 : imgPos[1] + 1;
-				break;
-			}
-		}
-		if( imgPos[0] != -1 ){ break; }
-	}
-	showImg( images[imgPos[1 + n] - 1] );
+	const items = viewables( curGroup );
+	openItem( items[( curItem + n + items.length ) % items.length] );
 }
-document.addEventListener( "click", function( event ){
-	for( var i = 0; i < menus.length; i++ ){
-		menu = menus[i];
-		if( menu.style.display == "block" ){
-			var menu2 = menu;
-			menu2.style.opacity = "0";
-			menu2.style.transition = "opacity 1s";
-			buttons[i].setAttribute( "aria-expanded", "false" );
-			setTimeout( function(){ menu2.style.display = "none"; }, 1000 );
-		}else{
-			if( document.getElementsByClassName( "button" )[i].contains( event.target ) ){
-				menu.style.display = "block";
-				menu.style.opacity = "1";
-				menu.style.animation = "slider 0.6s";
-				buttons[i].setAttribute( "aria-expanded", "true" );
-			}
+document.addEventListener( "keydown", e => {
+	if( modal.style.display === "flex" ){
+		if( e.key === "Escape" ){ hideImg(); }
+		else if( e.key === "ArrowRight" ){ plusSlide(1); }
+		else if( e.key === "ArrowLeft" ){ plusSlide(-1); }
+		else{ return; }
+		e.preventDefault();
+		return;
+	}
+	// item 3b + activation:  arrows/focus inside gallery grids
+	const a = document.activeElement;
+	if( a && a.tagName === "IMG" && a.closest && a.closest( ".ThumbGrid" ) ){
+		const imgs = [...a.closest( ".ThumbGrid" ).querySelectorAll( "img" )];
+		const i = imgs.indexOf( a );
+		if( e.key === "ArrowRight" || e.key === "ArrowLeft" ){
+			e.preventDefault();
+			imgs[Math.min( Math.max( i + ( e.key === "ArrowRight" ? 1 : -1 ), 0 ), imgs.length - 1 )].focus();
+		}else if( e.key === "ArrowDown" || e.key === "ArrowUp" ){
+			e.preventDefault();
+			const step = colsPerRow( imgs );
+			imgs[Math.min( Math.max( i + ( e.key === "ArrowDown" ? step : -step ), 0 ), imgs.length - 1 )].focus();
+		}else if( e.key === "Enter" || e.key === " " ){
+			e.preventDefault();
+			showImg( a );
 		}
 	}
+});
+document.addEventListener( "click", event => {
+	const buttons = [...document.querySelectorAll( "#MainMenu .button" )];
+	const menus = [...document.getElementsByClassName( "ThumbNav" )];
+	menus.forEach( ( menu, i ) => {
+		if( menu.style.display === "block" ){
+			menu.style.opacity = "0";
+			menu.style.transition = "opacity 1s";
+			buttons[i].setAttribute( "aria-expanded", "false" );
+			setTimeout( function(){ menu.style.display = "none"; }, 1000 );
+		}else if( buttons[i].contains( event.target ) ){
+			menu.style.display = "block";
+			menu.style.opacity = "1";
+			menu.style.animation = "slider 0.6s";
+			buttons[i].setAttribute( "aria-expanded", "true" );
+		}
+	});
 });
 var header = document.getElementById( 'header' );
 function fadeOutOnScroll( element ){
